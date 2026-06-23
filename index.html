@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARISE Marketing Agency</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Icons -->
+  <script src="https://kit.fontawesome.com/your-kit.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+<!-- LOADING SCREEN -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="logo-load">ARISE</div>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle">☀️</button>
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">ARISE</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#contact" class="nav-btn">Get Started</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>We Build Brands That Dominate the Digital World</h1>
+    <p>Full-service marketing agency helping businesses scale with strategy, design & performance ads.</p>
+
+    <div class="hero-buttons">
+      <a href="#services" class="btn primary">Our Services</a>
+      <a href="#contact" class="btn secondary">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat">
+    <h2>120+</h2>
+    <p>Clients</p>
+  </div>
+
+  <div class="stat">
+    <h2>450+</h2>
+    <p>Campaigns</p>
+  </div>
+
+  <div class="stat">
+    <h2>98%</h2>
+    <p>Success Rate</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <h2 class="section-title">Our Services</h2>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fas fa-bullhorn"></i>
+      <h3>Digital Marketing</h3>
+      <p>Full strategy to grow your online presence and revenue.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-chart-line"></i>
+      <h3>SEO Optimization</h3>
+      <p>Rank higher on Google and dominate search results.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-rocket"></i>
+      <h3>Paid Ads</h3>
+      <p>High converting Facebook & Google ad campaigns.</p>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-paint-brush"></i>
+      <h3>Brand Design</h3>
+      <p>Modern identity that makes your brand unforgettable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <h2 class="section-title">Our Work</h2>
+
+  <div class="grid">
+  <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0" class="work-img">
+  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c" class="work-img">
+  <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786" class="work-img">
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" class="work-img">
+</div>
+ 
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-content">
+    <h2>About ARISE</h2>
+    <p>
+      We are a performance-driven marketing agency focused on scaling businesses through data, creativity, and technology.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="section-title">Get In Touch</h2>
+
+  <form>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea placeholder="Your Message"></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+<section class="pricing" id="pricing">
+  <h2 class="section-title">Pricing Plans</h2>
+<div class="pricing-grid">
+
+  <div class="price-card">
+    <h3>Starter</h3>
+    <h1>$99</h1>
+    <p>For small businesses</p>
+
+    <ul>
+      <li>Social Media Setup</li>
+      <li>Basic Branding</li>
+      <li>Email Support</li>
+    </ul>
+
+    <button onclick="selectPlan('Starter')">Choose Plan</button>
+  </div>
+
+  <div class="price-card">
+    <h3>Basic</h3>
+    <h1>$199</h1>
+    <p>For growing brands</p>
+
+    <ul>
+      <li>SEO Optimization</li>
+      <li>Content Strategy</li>
+      <li>Monthly Report</li>
+    </ul>
+
+    <button onclick="selectPlan('Basic')">Choose Plan</button>
+  </div>
+
+  <div class="price-card premium">
+    <div class="badge">Most Popular</div>
+
+    <h3>Growth</h3>
+    <h1>$499</h1>
+    <p>For scaling businesses</p>
+
+    <ul>
+      <li>Full Ads Management</li>
+      <li>Advanced SEO</li>
+      <li>Strategy Calls</li>
+    </ul>
+
+    <button onclick="selectPlan('Growth')">Start Now</button>
+  </div>
+
+  <div class="price-card">
+    <h3>Enterprise</h3>
+    <h1>$999</h1>
+    <p>For big companies</p>
+
+    <ul>
+      <li>Dedicated Team</li>
+      <li>Unlimited Campaigns</li>
+      <li>24/7 Support</li>
+    </ul>
+
+    <button onclick="selectPlan('Enterprise')">Contact Us</button>
+  </div>
+
+</div>
+  <section class="order-section">
+  <h2>Start Your Order</h2>
+
+  <div class="order-form">
+
+    <input id="name" type="text" placeholder="Your Name">
+    <input id="email" type="email" placeholder="Your Email">
+
+    <select id="plan">
+      <option value="Starter">Starter - $99</option>
+      <option value="Basic">Basic - $199</option>
+      <option value="Growth">Growth - $499</option>
+      <option value="Enterprise">Enterprise - $999</option>
+    </select>
+
+    <button onclick="sendOrder()">Send to WhatsApp</button>
+
+  </div>
+</section>
+</section>
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header">Talk to us 💬</div>
+  <div class="chat-body">
+    <p>Hi! How can we help you today?</p>
+  </div>
+  <input type="text" placeholder="Type message...">
+</div>
+
+<button class="chat-btn" id="chatBtn">💬</button>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 ARISE Marketing Agency. All rights reserved.</p>
+  <a href="admin.html">Admin</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

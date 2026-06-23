@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #0a0f1f;
+      color: white;
+      font-family: Arial;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .crm-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .crm-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>CRM Dashboard ☁️</h1>
+
+<div class="stats">
+  <div class="stat-card">
+    <h2 id="total">0</h2>
+    <p>Total Orders</p>
+  </div>
+</div>
+
+<div id="crm" class="crm-container"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function load() {
+  const crm = document.getElementById("crm");
+  const total = document.getElementById("total");
+
+  db.collection("orders").onSnapshot(snapshot => {
+
+    crm.innerHTML = "";
+    total.innerText = snapshot.size;
+
+    if (snapshot.empty) {
+      crm.innerHTML = "<p>No orders yet</p>";
+    }
+
+    snapshot.forEach(doc => {
+      const o = doc.data();
+
+      crm.innerHTML += `
+        <div class="crm-card">
+          <h3>${o.name}</h3>
+          <p>${o.email}</p>
+          <b>${o.plan}</b>
+          <br><small>${o.date}</small>
+        </div>
+      `;
+    });
+
+  });
+}
+
+load();
+</script>
+
+</body>
+</html>
